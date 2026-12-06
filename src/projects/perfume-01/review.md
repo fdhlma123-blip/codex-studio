@@ -2,7 +2,7 @@
 
 **Project:** AURUM NOCTIS  
 **Target:** 1920×1080, 30fps, 900 frames / 30 seconds  
-**Status:** Implementation committed to the existing PR; CI and final rendered-media inspection are pending.
+**Status:** Implementation committed to the existing PR. Preflight, scaffold verification, project integrity, and TypeScript validation passed on GitHub Actions. Full-length MP4 inspection remains pending.
 
 ## 1. إخراج (Creative direction)
 - Kept the single approved idea: a figure emerges from shadow and the fragrance becomes the remaining trace of presence.
@@ -33,20 +33,22 @@
 - Generated and registered all required logical IDs as project-owned procedural WAVs: room_tone, breath, glass_clink, glass_resonance, and pad_music.
 - Audio is mixed as separate 30-second mono stems with frame-based fades: breath in S01, glass clink in S02, glass resonance in S03, pad music resolving before S06, and faint room tone throughout.
 - No recorded samples, external music, paid assets, or voice-over are used. The generator is reproducible via `npm run generate:perfume-audio`.
+- CI regenerates the stems and compares the resulting files against the committed WAVs to catch drift.
 
 ## 6. تقني (Technical)
 - Added Remotion 4.x, @remotion/three, Three.js, React 18, React Three Fiber, and TypeScript typings to package.json.
 - Added H.264/overwrite Remotion configuration, Root registration, and the 1920×1080 / 30fps / 900-frame PerfumeOne composition.
 - Scene durations are 180 + 150 + 180 + 120 + 150 + 120 = exactly 900 frames.
-- Added shared primitives under src/lib/primitives; scene components compose those primitives and do not copy scenes from another project.
-- Gate 5 local command `./scripts/scaffold.sh --verify perfume-01` was not run because this session has no repository terminal. The updated Preflight workflow includes the scaffold --verify check for the PR.
+- Added shared primitives under src/lib/primitives; all six scene components are under src/projects/perfume-01/scenes/ and compose shared primitives. No scene was copied from another project.
+- Gate 5 local command `./scripts/scaffold.sh --verify perfume-01` was not run because this session has no repository terminal. The PR's Preflight workflow ran the same verification and passed.
 - Gate 2 verified by CI workflow 'Preflight' on this PR.
-- TypeScript compilation, browser/WebGL compatibility, and the full MP4 render have not been executed in this session; do not treat source-level review as a substitute for those checks.
+- GitHub Actions Preflight passed scaffold validation, similarity check, project-integrity checks, and TypeScript validation for commit 924b6135720aa78d40f8cc48eeb57fb168a94a94.
+- A six-frame 3D render smoke test and full-length MP4 render are still pending CI execution / visual inspection.
 
 ## 7. نهائي (Final QA)
-- Confirmed by source inspection: all six named scene components exist, the master timeline totals 900 frames, all five audio stems have procedural generators and license entries, and visible typography is restricted to the two approved strings.
-- Confirmed by source inspection: no image asset is used for the silhouette, no external image/audio APIs are referenced, and no particle system is present.
-- Pending before approval: green Preflight CI, successful TypeScript/Remotion validation, full H.264 render, and frame-by-frame visual/audio review of the generated MP4.
+- Confirmed by CI: six scene files exist, storyboard duration totals 900 frames, every scene has lighting constants, all five audio files exist with procedural license entries, and scene source contains no Math.random calls.
+- Confirmed by CI: TypeScript compilation passes and the Preflight scaffold/similarity gates pass.
+- Pending before final approval: successful 3D render smoke test, full H.264 render, and frame-by-frame visual/audio review of the generated MP4.
 - Known quality limit: transmission, liquid color shift, and rim lighting are approximations in a procedural scene; they must not be marketed as photographic product imagery.
 
 **Result is procedural PBR, not photographic.**
