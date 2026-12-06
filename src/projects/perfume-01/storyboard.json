@@ -1,0 +1,76 @@
+{
+  "projectId": "perfume-01",
+  "format": "horizontal",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "totalDurationInFrames": 900,
+  "scenes": [
+    {
+      "id": "s01_texture",
+      "durationInFrames": 180,
+      "shotType": "ECU",
+      "narrativePurpose": "إثبات الملمس قبل المنتج: جلد/قماش/زجاج في ظل جزئي، الضوء يلمس الحافة فقط.",
+      "camera": "macro, static with micro drift",
+      "lighting": "single soft key from camera-left, 80% shadow",
+      "layers": ["FG: skin texture", "MG: fabric fold", "BG: deep shadow"],
+      "assets": ["texture_skin", "texture_fabric"],
+      "audio": "room_tone, breath"
+    },
+    {
+      "id": "s02_silhouette",
+      "durationInFrames": 150,
+      "shotType": "WS",
+      "narrativePurpose": "تأسيس الحضور: شخصية واقفة، الضوء خلفها يحدد الشكل، الوجه غير واضح.",
+      "camera": "slow push in",
+      "lighting": "backlit rim 3200K, negative fill",
+      "layers": ["FG: empty foreground", "MG: figure silhouette", "BG: textured wall"],
+      "assets": ["figure_silhouette"],
+      "audio": "room_tone, glass_clink"
+    },
+    {
+      "id": "s03_bottle_reveal",
+      "durationInFrames": 180,
+      "shotType": "CU",
+      "narrativePurpose": "الكشف الأول للمنتج — ليس كإعلان، بل كجزء من المشهد: زجاج على سطح، انعكاس الضوء.",
+      "camera": "slow orbit 15 degrees",
+      "lighting": "soft key + warm rim, specular sweep",
+      "layers": ["FG: glass edge", "MG: bottle_pbr", "BG: blurred shadow"],
+      "assets": ["bottle_pbr"],
+      "audio": "glass_resonance, pad_music"
+    },
+    {
+      "id": "s04_detail",
+      "durationInFrames": 120,
+      "shotType": "ECU",
+      "narrativePurpose": "تفصيل يربط العطر بالشخصية: السائل الداكن، ختم الذهب، انعكاس.",
+      "camera": "macro, slow tilt",
+      "lighting": "raking light, deep shadow",
+      "layers": ["FG: liquid surface", "MG: gold crest", "BG: black"],
+      "assets": ["liquid_pbr"],
+      "audio": "pad_music"
+    },
+    {
+      "id": "s05_tagline",
+      "durationInFrames": 150,
+      "shotType": "graphic",
+      "narrativePurpose": "الوصول للمعنى: الاسم + tagline، دون شرح. الخط يحمل الثقل.",
+      "camera": "static",
+      "lighting": "flat black, warm off-white text",
+      "layers": ["FG: typography", "MG: subtle grain", "BG: black"],
+      "assets": ["logo_aurum"],
+      "audio": "pad_music resolves"
+    },
+    {
+      "id": "s06_logo_hold",
+      "durationInFrames": 120,
+      "shotType": "graphic",
+      "narrativePurpose": "تثبيت الهوية: الشعار فقط، ثبات كامل، لا حركة.",
+      "camera": "static",
+      "lighting": "flat",
+      "layers": ["FG: logo", "BG: black"],
+      "assets": ["logo_aurum"],
+      "audio": "silence, faint room_tone"
+    }
+  ]
+}

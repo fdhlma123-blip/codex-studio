@@ -1,0 +1,7 @@
+{
+  "palette": ["#0B0B0F", "#1C1A17", "#C8A24A", "#F2E8D5", "#3A2E22"],
+  "motionLanguage": "slow push-in, breath-paced cuts, specular sweeps, no particle systems",
+  "shotStructure": ["ECU texture", "WS silhouette", "CU bottle reveal", "ECU detail", "typography", "logo hold"],
+  "typography": "high-contrast serif display, wide tracking",
+  "forbiddenInNext": ["gold-on-black without narrative reason", "particle logo reveal", "fast cuts", "voice-over explaining visuals"]
+}
