@@ -1,7 +1,15 @@
 {
   "palette": ["#0B0B0F", "#1C1A17", "#C8A24A", "#F2E8D5", "#3A2E22"],
-  "motionLanguage": "slow push-in, breath-paced cuts, specular sweeps, no particle systems",
-  "shotStructure": ["ECU texture", "WS silhouette", "CU bottle reveal", "ECU detail", "typography", "logo hold"],
-  "typography": "high-contrast serif display, wide tracking",
-  "forbiddenInNext": ["gold-on-black without narrative reason", "particle logo reveal", "fast cuts", "voice-over explaining visuals"]
+  "motionLanguage": "slow push-in, breath-paced cuts, specular sweeps, micro-drift, static identity hold; no particle systems",
+  "shotStructure": ["ECU texture", "WS silhouette", "CU bottle reveal", "ECU liquid and crest detail", "SVG typography and tagline", "static SVG logo hold"],
+  "typography": "SVG high-contrast serif display, wide tracking; warm ivory and restrained antique gold",
+  "forbiddenInNext": ["gold-on-black without narrative reason", "particle logo reveal", "fast cuts", "voice-over explaining visuals"],
+  "lighting": {
+    "s01_texture": {"key": {"direction": "camera-left", "intensity": 0.8, "temperatureK": 3200, "softness": 0.92}, "rim": null, "negativeFill": {"side": "camera-right", "strength": 0.82}},
+    "s02_silhouette": {"key": {"direction": "back", "intensity": 0.4, "temperatureK": 3200, "softness": 0.75}, "rim": {"direction": "rear-left", "intensity": 1.0, "temperatureK": 3200}, "negativeFill": {"side": "camera-right", "strength": 0.9}},
+    "s03_bottle_reveal": {"key": {"direction": "camera-left", "intensity": 0.9, "temperatureK": 3600, "softness": 0.78}, "rim": {"direction": "rear-right", "intensity": 0.82, "temperatureK": 3000}, "negativeFill": {"side": "camera-right", "strength": 0.58}},
+    "s04_detail": {"key": {"direction": "top-left-raking", "intensity": 0.72, "temperatureK": 3000, "softness": 0.28}, "rim": {"direction": "rear-right", "intensity": 0.62, "temperatureK": 2800}, "negativeFill": {"side": "camera-left", "strength": 0.88}},
+    "s05_tagline": {"key": {"direction": "front", "intensity": 0.24, "temperatureK": 4200, "softness": 1}, "rim": null, "negativeFill": null},
+    "s06_logo_hold": {"key": {"direction": "front", "intensity": 0.18, "temperatureK": 4200, "softness": 1}, "rim": null, "negativeFill": null}
+  }
 }

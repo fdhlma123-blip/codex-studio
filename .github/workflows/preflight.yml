@@ -5,7 +5,16 @@ on:
       - 'src/projects/**'
       - 'scripts/preflight.ts'
       - 'scripts/scaffold.sh'
+      - 'scripts/verify-perfume-01.mjs'
+      - 'scripts/generate-perfume-audio.mjs'
       - 'docs/style-registry.json'
+      - 'docs/asset-licenses.md'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'src/lib/**'
+      - 'src/Root.tsx'
+      - 'src/index.ts'
+      - 'remotion.config.ts'
   push:
     branches: [main]
     paths:
@@ -17,8 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: '20' }
-      - run: npm ci
+        with: { node-version: '20', cache: 'npm' }
+      - run: npm install --no-audit --no-fund
       - name: Validate scaffold (Gate 0 + Gate 5)
         run: |
           for d in src/projects/*/; do
@@ -33,3 +42,15 @@ jobs:
             [ -f "$style" ] || continue
             npx tsx scripts/preflight.ts "$style"
           done
+      - name: Project integrity
+        run: node scripts/verify-perfume-01.mjs
+      - name: Regenerate and verify procedural audio
+        run: |
+          npm run generate:perfume-audio
+          git diff --exit-code -- public/audio
+      - name: TypeScript validation
+        run: npm run typecheck
+      - name: Remotion composition validation
+        run: npx remotion compositions src/index.ts
+      - name: 3D render smoke test
+        run: npx remotion render PerfumeOne out/perfume-01-smoke.mp4 --frames=330-335

@@ -4,12 +4,28 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "studio": "remotion studio",
+    "render:perfume-01": "remotion render PerfumeOne out/perfume-01.mp4",
     "preflight": "tsx scripts/preflight.ts",
-    "scaffold": "./scripts/scaffold.sh"
+    "scaffold": "./scripts/scaffold.sh",
+    "generate:perfume-audio": "node scripts/generate-perfume-audio.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/cli": "^4.0.409",
+    "@remotion/three": "^4.0.409",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.409",
+    "three": "^0.170.0"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/three": "^0.170.0",
     "tsx": "^4.19.0",
-    "typescript": "^5.6.0",
-    "@types/node": "^22.0.0"
+    "typescript": "^5.6.0"
   }
 }
