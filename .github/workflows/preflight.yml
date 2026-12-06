@@ -6,6 +6,11 @@ on:
       - 'scripts/preflight.ts'
       - 'scripts/scaffold.sh'
       - 'docs/style-registry.json'
+      - 'docs/asset-licenses.md'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'src/lib/**'
+      - 'src/Root.tsx'
   push:
     branches: [main]
     paths:
@@ -17,8 +22,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: '20' }
-      - run: npm ci
+        with: { node-version: '20', cache: 'npm' }
+      - run: npm install --no-audit --no-fund
       - name: Validate scaffold (Gate 0 + Gate 5)
         run: |
           for d in src/projects/*/; do
@@ -33,3 +38,7 @@ jobs:
             [ -f "$style" ] || continue
             npx tsx scripts/preflight.ts "$style"
           done
+      - name: Project integrity
+        run: node scripts/verify-perfume-01.mjs
+      - name: TypeScript validation
+        run: npm run typecheck

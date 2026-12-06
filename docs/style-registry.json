@@ -1,5 +1,13 @@
 {
-  "projects": [],
+  "projects": [
+    {
+      "id": "perfume-01",
+      "palette": ["#0B0B0F", "#1C1A17", "#C8A24A", "#F2E8D5", "#3A2E22"],
+      "motionLanguage": "slow push-in, breath-paced cuts, specular sweeps, micro-drift, static identity hold; no particle systems",
+      "shotStructure": ["ECU texture", "WS silhouette", "CU bottle reveal", "ECU liquid and crest detail", "SVG typography and tagline", "static SVG logo hold"],
+      "typography": "SVG high-contrast serif display, wide tracking; warm ivory and restrained antique gold"
+    }
+  ],
   "rules": {
     "min_dissimilarity": 0.4,
     "compare_on": ["palette", "motionLanguage", "shotStructure", "typography"]
