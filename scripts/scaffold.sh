@@ -1,14 +1,36 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ID="${1:?Usage: scaffold.sh <project-id> <title>}"
-TITLE="${2:-Untitled}"
+MODE="create"
+if [ "${1:-}" = "--verify" ]; then
+  MODE="verify"
+  shift
+fi
 
+ID="${1:?Usage: scaffold.sh [--verify] <project-id> [title]}"
+TITLE="${2:-Untitled}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="$ROOT/src/projects/$ID"
 
+REQUIRED=(brief.md concept.md storyboard.json style.json)
+
+if [ "$MODE" = "verify" ]; then
+  if [ ! -d "$DEST" ]; then
+    echo "VERIFY FAILED: $DEST does not exist." >&2
+    exit 1
+  fi
+  for f in "${REQUIRED[@]}"; do
+    if [ ! -s "$DEST/$f" ]; then
+      echo "VERIFY FAILED: $DEST/$f missing or empty." >&2
+      exit 1
+    fi
+  done
+  echo "VERIFY OK: $DEST has all 4 required files."
+  exit 0
+fi
+
 if [ -d "$DEST" ]; then
-  echo "ERROR: $DEST already exists. Pick a new ID." >&2
+  echo "ERROR: $DEST already exists. Use --verify to validate." >&2
   exit 1
 fi
 
@@ -45,21 +67,20 @@ cat > "$DEST/concept.md" <<CONCEPT
 # Concept — $ID
 
 ## الفكرة في جملة واحدة
-(one sentence. if you need two, you don't have a concept yet.)
+(one sentence.)
 
 ## المرجع البصري
-(2–3 real films/photographers — no pinterest moodboards)
+(2–3 real films/photographers.)
 
 ## ما نرفضه
 - Reuse of $LAST's motion language
-- (add specific avoidances)
 
 ## لغة الحركة
-(different from $LAST by construction — see style-registry.json)
+(different from $LAST.)
 
 ## قرار الأصول (Gate 3)
 - Photorealistic source available? Y/N
-- If N: procedural PBR, and state clearly the result is synthetic.
+- If N: procedural PBR, state clearly the result is synthetic.
 
 ## التنوع (Gate 5)
 سأختلف عن $LAST في: (عنصرين محددين على الأقل)
@@ -69,4 +90,4 @@ echo '{"projectId":"'"$ID"'","fps":30,"scenes":[]}' > "$DEST/storyboard.json"
 echo '{"palette":[],"motionLanguage":"","shotStructure":[],"typography":"","forbiddenInNext":[]}' > "$DEST/style.json"
 
 echo "Created $DEST. Fill brief/concept/storyboard/style BEFORE any code."
-echo "Then run: npx tsx scripts/preflight.ts $DEST/style.json"
+echo "Then: npx tsx scripts/preflight.ts $DEST/style.json"

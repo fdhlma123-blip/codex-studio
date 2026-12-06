@@ -1,0 +1,35 @@
+name: Preflight
+on:
+  pull_request:
+    paths:
+      - 'src/projects/**'
+      - 'scripts/preflight.ts'
+      - 'scripts/scaffold.sh'
+      - 'docs/style-registry.json'
+  push:
+    branches: [main]
+    paths:
+      - 'src/projects/**'
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm ci
+      - name: Validate scaffold (Gate 0 + Gate 5)
+        run: |
+          for d in src/projects/*/; do
+            [ -d "$d" ] || continue
+            id=$(basename "$d")
+            [ -f "$d/style.json" ] || continue
+            ./scripts/scaffold.sh --verify "$id"
+          done
+      - name: Similarity check (Gate 2)
+        run: |
+          for style in src/projects/*/style.json; do
+            [ -f "$style" ] || continue
+            npx tsx scripts/preflight.ts "$style"
+          done
