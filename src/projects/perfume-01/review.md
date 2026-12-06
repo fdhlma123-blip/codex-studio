@@ -42,7 +42,7 @@
 - Added shared primitives under src/lib/primitives; all six scene components are under src/projects/perfume-01/scenes/ and compose shared primitives. No scene was copied from another project.
 - Gate 5 local command `./scripts/scaffold.sh --verify perfume-01` was not run because this session has no repository terminal. The PR's Preflight workflow ran the scaffold verification and passed.
 - Gate 2 verified by CI workflow 'Preflight' on this PR.
-- Preflight run #3 passed on commit de9db519f34bac5b43199a97151dddf1809a01ab: scaffold validation, similarity check, project integrity, audio reproducibility, TypeScript validation, Remotion composition discovery, and the six-frame 3D render smoke test all succeeded.
+- Preflight run #5 passed on the camera-path-corrected code commit 5e470bc0e6231c06618fb42e779b98ad4e8fce78: scaffold validation, similarity check, project integrity, audio reproducibility, TypeScript validation, Remotion composition discovery, and the six-frame 3D render smoke test all succeeded.
 - The six-frame smoke test rendered the bottle-reveal scene (frames 330–335) successfully. The full 900-frame MP4 has not been rendered in this session.
 
 ## 7. نهائي (Final QA)
