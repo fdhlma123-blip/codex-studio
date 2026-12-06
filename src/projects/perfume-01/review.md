@@ -2,7 +2,7 @@
 
 **Project:** AURUM NOCTIS  
 **Target:** 1920×1080, 30fps, 900 frames / 30 seconds  
-**Status:** Implementation committed to the existing PR. Preflight, scaffold verification, project integrity, and TypeScript validation passed on GitHub Actions. Full-length MP4 inspection remains pending.
+**Status:** Implementation complete. GitHub Actions Preflight passed, including TypeScript validation, Remotion composition discovery, deterministic audio regeneration, and a 3D render smoke test. Full-length MP4 inspection remains pending.
 
 ## 1. إخراج (Creative direction)
 - Kept the single approved idea: a figure emerges from shadow and the fragrance becomes the remaining trace of presence.
@@ -33,22 +33,22 @@
 - Generated and registered all required logical IDs as project-owned procedural WAVs: room_tone, breath, glass_clink, glass_resonance, and pad_music.
 - Audio is mixed as separate 30-second mono stems with frame-based fades: breath in S01, glass clink in S02, glass resonance in S03, pad music resolving before S06, and faint room tone throughout.
 - No recorded samples, external music, paid assets, or voice-over are used. The generator is reproducible via `npm run generate:perfume-audio`.
-- CI regenerates the stems and compares the resulting files against the committed WAVs to catch drift.
+- CI regenerated all five stems and verified that the committed WAV files were byte-for-byte unchanged.
 
 ## 6. تقني (Technical)
 - Added Remotion 4.x, @remotion/three, Three.js, React 18, React Three Fiber, and TypeScript typings to package.json.
 - Added H.264/overwrite Remotion configuration, Root registration, and the 1920×1080 / 30fps / 900-frame PerfumeOne composition.
 - Scene durations are 180 + 150 + 180 + 120 + 150 + 120 = exactly 900 frames.
 - Added shared primitives under src/lib/primitives; all six scene components are under src/projects/perfume-01/scenes/ and compose shared primitives. No scene was copied from another project.
-- Gate 5 local command `./scripts/scaffold.sh --verify perfume-01` was not run because this session has no repository terminal. The PR's Preflight workflow ran the same verification and passed.
+- Gate 5 local command `./scripts/scaffold.sh --verify perfume-01` was not run because this session has no repository terminal. The PR's Preflight workflow ran the scaffold verification and passed.
 - Gate 2 verified by CI workflow 'Preflight' on this PR.
-- GitHub Actions Preflight passed scaffold validation, similarity check, project-integrity checks, and TypeScript validation for commit 924b6135720aa78d40f8cc48eeb57fb168a94a94.
-- A six-frame 3D render smoke test and full-length MP4 render are still pending CI execution / visual inspection.
+- Preflight run #3 passed on commit de9db519f34bac5b43199a97151dddf1809a01ab: scaffold validation, similarity check, project integrity, audio reproducibility, TypeScript validation, Remotion composition discovery, and the six-frame 3D render smoke test all succeeded.
+- The six-frame smoke test rendered the bottle-reveal scene (frames 330–335) successfully. The full 900-frame MP4 has not been rendered in this session.
 
 ## 7. نهائي (Final QA)
-- Confirmed by CI: six scene files exist, storyboard duration totals 900 frames, every scene has lighting constants, all five audio files exist with procedural license entries, and scene source contains no Math.random calls.
-- Confirmed by CI: TypeScript compilation passes and the Preflight scaffold/similarity gates pass.
-- Pending before final approval: successful 3D render smoke test, full H.264 render, and frame-by-frame visual/audio review of the generated MP4.
+- Confirmed by CI: six scene files exist, storyboard duration totals 900 frames, every scene has lighting constants, all five audio files have procedural license entries, and scene source contains no Math.random calls.
+- Confirmed by CI: Gate 5 and Gate 2 pass; TypeScript compiles; the Remotion composition is discoverable; procedural audio regenerates deterministically; and a WebGL/Three.js scene renders.
+- Pending before final approval: full H.264 900-frame render and frame-by-frame visual/audio review of that MP4.
 - Known quality limit: transmission, liquid color shift, and rim lighting are approximations in a procedural scene; they must not be marketed as photographic product imagery.
 
 **Result is procedural PBR, not photographic.**
