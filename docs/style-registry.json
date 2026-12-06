@@ -1,0 +1,7 @@
+{
+  "projects": [],
+  "rules": {
+    "min_dissimilarity": 0.4,
+    "compare_on": ["palette", "motionLanguage", "shotStructure", "typography"]
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+*.log
+.DS_Store
+.remotion/
+*.mp4
+*.webm
+!assets/**/*.mp4
+!assets/**/*.webm
+.env
+.env.local
