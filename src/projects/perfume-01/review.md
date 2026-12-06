@@ -18,15 +18,15 @@
 ## 3. تحريك (Motion)
 - Added a restrained S01 micro-drift across the 180-frame texture shot.
 - Added a single slow S02 camera push-in over 150 frames.
-- Added a 15-degree total bottle orbit in S03 (−7.5° to +7.5°), with a separate eased specular sweep.
-- Added a slow macro tilt in S04. S05 uses a custom cubic-bezier fade/scale entrance; S06 is deliberately static.
+- Added a 15-degree total S03 camera orbit (−7.5° to +7.5°) around a stationary bottle, with a separate eased specular sweep.
+- Added a slow S04 macro camera tilt. S05 uses a custom cubic-bezier fade/scale entrance; S06 is deliberately static.
 - No particle systems and no Math.random calls are used. Easing is non-linear for designed movement.
 
 ## 4. تصوير (Cinematography)
 - S01 layers the skin cue, fabric folds, and deep background; the key is camera-left with camera-right negative fill.
 - S02 layers foreground occlusion, the dark figure mesh, and the textured environment; rear warm rim lighting and negative fill define the silhouette without an image file.
 - S03/S04 use the 3D bottle as the middle layer, a foreground depth veil, and a shadowed background. Their rigs use a dominant soft/raking key plus a warm rim source and negative fill as specified in style.json.
-- Camera moves follow the storyboard: macro micro-drift, push-in, orbit, macro tilt, then static graphic holds. No consecutive unexplained shot-size jumps were introduced.
+- Camera paths follow the storyboard: macro micro-drift, push-in, true camera orbit, macro camera tilt, then static graphic holds.
 - The bottle material is explicitly configured with transmission 1, IOR 1.5, roughness 0.08, and thickness 0.5. This remains a procedural PBR render, not photographic optics.
 
 ## 5. صوت (Audio)

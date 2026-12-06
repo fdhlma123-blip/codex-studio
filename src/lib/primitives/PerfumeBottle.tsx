@@ -2,7 +2,7 @@ import React, {useMemo} from "react";
 import {ThreeCanvas} from "@remotion/three";
 import {Shape, ExtrudeGeometry} from "three";
 
-const BottleMeshes: React.FC<{rotation: number; tilt: number; detail: boolean}> = ({rotation, tilt, detail}) => {
+const BottleMeshes: React.FC<{detail: boolean}> = ({detail}) => {
   const body = useMemo(() => {
     const s = new Shape();
     s.moveTo(-0.82, -1.12); s.lineTo(-0.9, -0.72); s.quadraticCurveTo(-0.96, -0.58, -0.84, -0.45);
@@ -18,7 +18,7 @@ const BottleMeshes: React.FC<{rotation: number; tilt: number; detail: boolean}> 
     return new ExtrudeGeometry(s, {depth: 0.28, bevelEnabled: false, curveSegments: 16});
   }, []);
   return (
-    <group rotation={[tilt, rotation, 0]} scale={detail ? 1.42 : 1} position={[0, detail ? -0.1 : -0.08, 0]}>
+    <group scale={detail ? 1.42 : 1} position={[0, detail ? -0.1 : -0.08, 0]}>
       <mesh geometry={body} position={[0, 0, -0.24]} castShadow>
         <meshPhysicalMaterial color="#d8c9ae" transmission={1} ior={1.5} roughness={0.08} thickness={0.5} metalness={0.02} clearcoat={1} clearcoatRoughness={0.05}/>
       </mesh>
@@ -38,17 +38,19 @@ const BottleMeshes: React.FC<{rotation: number; tilt: number; detail: boolean}> 
 export const PerfumeBottle: React.FC<{frame: number; duration: number; detail?: boolean}> = ({frame, duration, detail = false}) => {
   const p = Math.min(1, Math.max(0, frame / Math.max(1, duration - 1)));
   const eased = p * p * (3 - 2 * p);
-  const rotation = (p - 0.5) * Math.PI / 12;
-  const cameraZ = detail ? 5.1 : 6.6 - eased * 0.35;
-  const tilt = detail ? -0.12 + eased * 0.24 : 0;
+  const orbitAngle = detail ? 0 : (p - 0.5) * Math.PI / 12;
+  const cameraDistance = detail ? 5.1 : 6.6;
+  const cameraX = Math.sin(orbitAngle) * cameraDistance;
+  const cameraZ = Math.cos(orbitAngle) * cameraDistance;
+  const cameraY = detail ? -0.12 + eased * 0.24 : 0;
   return (
     <div style={{position: "absolute", inset: 0}}>
-      <ThreeCanvas width={1920} height={1080} camera={{position: [0, 0, cameraZ], fov: detail ? 31 : 36}}>
+      <ThreeCanvas width={1920} height={1080} camera={{position: [cameraX, cameraY, cameraZ], fov: detail ? 31 : 36}}>
         <ambientLight intensity={0.32}/>
         <spotLight position={[-3.8, 4.2, 4.2]} angle={0.52} penumbra={0.85} intensity={5.2} color="#f0d8b0"/>
         <spotLight position={[3.5, 1.8, -2.5]} angle={0.55} penumbra={0.7} intensity={4.2} color="#c18b4c"/>
         <pointLight position={[0, -1.7, 2.8]} intensity={1.2} color="#6b321b"/>
-        <BottleMeshes rotation={rotation} tilt={tilt} detail={detail}/>
+        <BottleMeshes detail={detail}/>
       </ThreeCanvas>
     </div>
   );
